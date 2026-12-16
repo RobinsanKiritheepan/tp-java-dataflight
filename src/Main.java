@@ -32,7 +32,8 @@ public class Main {
         String result = world.findNearestAirport(world.getList(), 48.866, 2.316);
         System.out.println("L'aéroport le plus proche est : " + result);
         
-
+        //test de la fonction findByCode
+        System.out.println("Objet Aeroport : " + world.findByCode("ORY"));
 
     }
 }

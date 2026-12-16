@@ -93,8 +93,25 @@ public class World
         }
 
         return nearestAirport;
-}
-    
+    }
 
+    //methode qui prend le code IATA par exemple ORY puis retour Objet (class) Aeroport
+
+    public Aeroport findByCode(String code) {
+        int i = 0;
+
+            while (i < list.size()) {
+            Aeroport aeroport = list.get(i);
+            String IATA = aeroport.getIATA();
+
+            if (IATA.equals(code)) {
+                return aeroport;
+            }
+
+            i++;
+        }
+
+        return null;
+    }
 
 }

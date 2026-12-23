@@ -1,19 +1,11 @@
-/*
-  Word est une classe qui prend une fichier .csv contenant la liste des aeroport,
-  dans le UML, j'ai vue que sa contiens plusieurs methode :
-  - World()
-  - findByCode()
-  - findNearestAirport()
-  - getList()
-  - main()
-  - distance() une methode private
-  je donnerai le detail de chaque methode au dessus des methodes.
- */
-
 import java.io.BufferedReader;
 import java.util.ArrayList;
 import java.io.FileReader;
 
+/**
+ * Charge les grands aéroports du fichier CSV. On peut ensuite chercher un aéroport
+ * par son code IATA ou trouver le plus proche d’un point donné.
+ */
 public class World
 {
     // creation de liste seulement les objets Aeroport sont autoriser dans la liste

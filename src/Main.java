@@ -1,3 +1,10 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+
+/**
+ * Teste en console la recherche d’aéroports et la lecture des vols d’Orly
+ * à partir des fichiers locaux, sans appeler l’API.
+ */
 public class Main {
     public static void main(String[] args) {
 
@@ -34,6 +41,20 @@ public class Main {
         
         //test de la fonction findByCode
         System.out.println("Objet Aeroport : " + world.findByCode("ORY"));
+
+        // test de la classe JsonFlightFiller
+        try {
+            BufferedReader br = new BufferedReader(
+                new FileReader("data/JsonOrly.txt"));
+
+            String test = br.readLine();
+
+            JsonFlightFiller jsonFlightFiller = new JsonFlightFiller(test, world);
+
+            br.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
     }
 }

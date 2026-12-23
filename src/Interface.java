@@ -1,4 +1,3 @@
-/*la class Interface pour IHM*/
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -10,6 +9,10 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent; //pour le deplacement de la camera avec la souris
 import javafx.scene.input.PickResult;
 
+/**
+ * Ouvre la fenêtre JavaFX et gère le zoom à la souris. Un clic droit lance
+ * la recherche des vols qui arrivent à l’aéroport le plus proche du clic.
+ */
 public class Interface extends Application {
     Translate tz = new Translate();
     private double ancienY = 0; // pour le deplacement de la camera avec la souris
@@ -86,6 +89,16 @@ public class Interface extends Application {
                         System.out.println("Aeroport le plus proche : " + aeroport);    
                         if (aeroport != null) {
                             root.displayRedSphere(aeroport);  //affiche une boule rouge sur l'aéroport le plus proche
+                            // creation de la tache pour recuperer les vols
+                            FlightRequest requete = new FlightRequest(aeroport, w, root);
+                            // creation d'un thread pour ne pas bloquer l'animation
+                            Thread thread = new Thread(requete);
+                            // le thread ne bloque pas la fermeture du programme
+                            thread.setDaemon(true);
+                            // lancement du thread
+                            thread.start();
+
+
                         }
                     }
                 }
@@ -98,4 +111,5 @@ public class Interface extends Application {
     public static void main(String[] args) {
     launch(args);
     }
-}   
+}  
+

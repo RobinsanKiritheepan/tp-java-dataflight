@@ -1,11 +1,7 @@
-// j'ai cree la classe comme definis dans UML, j'ai retourner tout les variable private pour le tester dans le main 
-/*
- cette classe est une representation d'un aeroport, elle contient les informations suivantes
-    - le code IATA de l'aeroport
-    - le nom de l'aeroport
-    - le pays de l'aeroport
-    - la latitude de l'aeroport
-    - la longitude de l'aeroport
+// j'ai cree la classe comme definis dans UML, j'ai retourner tout les variable private pour le tester dans le main
+/**
+ * Un aéroport est défini par son code IATA, son nom, son pays et ses coordonnées.
+ * Ces coordonnées servent à comparer sa position à celle d’un autre aéroport.
  */
 public class Aeroport {
     private String IATA;

@@ -1,5 +1,3 @@
-
-/* La classe Earth pour représenter la Terre */
 import java.util.ArrayList;
 import javafx.scene.shape.Sphere;
 import javafx.scene.shape.Box;
@@ -10,11 +8,16 @@ import javafx.scene.paint.PhongMaterial;   //pour implementez un nouvel objet Ph
 import javafx.scene.image.Image;  
 import javafx.scene.paint.Color;   //pour les rond rouge pour la partie "la cerise sur le gateau"  
 
+/**
+ * Fait tourner le globe et place les points rouges pour les destinations
+ * et les points jaunes pour les aéroports de départ.
+ */
 public class Earth extends Group {
 
     private Rotate ry;
     private Sphere sph;
-    private ArrayList<Sphere> yellowSphere;
+    //private ArrayList<Sphere> yellowSphere;
+    private ArrayList<Sphere> yellowSphere = new ArrayList<Sphere>(); // pour stocker les sphères jaunes représentant les aéroports
     //private Box sph; //juste pour tester la camera avec une Box au lieu d'une Sphere
 
     public Earth() 
@@ -60,7 +63,11 @@ public class Earth extends Group {
         boule.setMaterial(material); // applique le matériau à la sphère
 
         double R = sph.getRadius(); // récupère le rayon de la sphère représentant la Terre
-        double theta = Math.toRadians(a.getLatitude()); // convertit la latitude de l'aéroport en radiansé
+        //double theta = Math.toRadians(a.getLatitude()); // convertit la latitude de l'aéroport en radiansé
+        //double phi = Math.toRadians(a.getLongitude()); // convertit la longitude de l'aéroport en radians
+        
+        // correction de la latitude pour la texture JavaFX
+        double theta = Math.asin(a.getLatitude() / 90.0);
         double phi = Math.toRadians(a.getLongitude()); // convertit la longitude de l'aéroport en radians
         
         double x = R * Math.cos(theta) * Math.sin(phi); //formule de enoncer 
@@ -82,7 +89,28 @@ public class Earth extends Group {
     {
         Sphere bouleRouge = createSphere(a, Color.RED); // crée une sphère rouge pour représenter l'aéroport
         this.getChildren().add(bouleRouge);  // ajoute la sphere rouge au groupe Earth
-
-
+  
     }
+
+    // affiche les aeroports de depart avec des boules jaunes
+    public void displayYellowBall(ArrayList<Flight> list)
+    {
+        // supprime les anciennes boules jaunes
+        this.getChildren().removeAll(yellowSphere);
+        yellowSphere.clear();
+
+        // on parcourt la liste des vols
+        for (Flight vol : list) {
+
+            Aeroport departure = vol.getDeparture();
+
+            if (departure != null) {
+
+                Sphere bouleJaune = createSphere(departure, Color.YELLOW);
+
+                yellowSphere.add(bouleJaune);
+                this.getChildren().add(bouleJaune);
+            }
+        }
+    }    
 }

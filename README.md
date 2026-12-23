@@ -20,7 +20,7 @@ bash scripts/compiler.sh
 
 `Main` lit `data/JsonOrly.txt` sans appeler l’API. Pour Orly, j’ai obtenu **100 enregistrements JSON et 100 objets `Flight`**. Si un aéroport de départ est absent de `World`, le vol peut quand même être créé, mais son départ n’apparaît pas sur le globe.
 
-Pour lancer l’interface après la compilation, saisissez la clé Aviationstack à l’invite. Elle reste invisible à la saisie et la variable disparaît à la fermeture du sous-shell. Ne mettez jamais la clé dans un fichier du projet.
+Pour lancer l’interface après la compilation, saisissez la clé Aviationstack à l’invite. Elle reste invisible à la saisie et la variable disparaît à la fermeture du sous-shell. 
 
 ```bash
 (
